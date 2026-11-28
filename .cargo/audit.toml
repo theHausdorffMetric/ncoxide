@@ -1,0 +1,7 @@
+# cargo audit settings, read by `cargo audit` here and in CI.
+[advisories]
+# bincode 1.x is unmaintained (RUSTSEC-2025-0141, a notice, not a
+# vulnerability). It comes in only through syntect 5.3.0, the latest
+# release, so ncoxide cannot drop it. Remove this once syntect moves off
+# bincode 1.
+ignore = ["RUSTSEC-2025-0141"]
