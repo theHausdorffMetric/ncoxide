@@ -30,7 +30,7 @@ pub fn format_file_time(time: SystemTime) -> String {
     let Ok(ts) = ts else {
         return "???".to_string();
     };
-    let zdt = ts.to_zoned(jiff::tz::TimeZone::system());
+    let zdt = ts.to_zoned_datetime(jiff::tz::TimeZone::system());
     zdt.strftime("%Y-%m-%d %H:%M").to_string()
 }
 

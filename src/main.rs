@@ -78,7 +78,7 @@ fn setup_logging(log_path: &Path) -> Result<(), fern::InitError> {
         .format(|out, message, record| {
             out.finish(format_args!(
                 "[{} {} {}] {}",
-                jiff::Zoned::now().strftime("%Y-%m-%d %H:%M:%S"),
+                jiff::ZonedDateTime::now().strftime("%Y-%m-%d %H:%M:%S"),
                 record.level(),
                 record.target(),
                 message
